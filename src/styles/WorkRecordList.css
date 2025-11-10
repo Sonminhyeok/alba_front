@@ -16,6 +16,24 @@
   color: #333;
 }
 
+.header-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-date-range {
+  background-color: #9C27B0;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+}
+
+.btn-date-range:hover:not(:disabled) {
+  background-color: #7B1FA2;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(156, 39, 176, 0.3);
+}
+
 /* 월별 통계 */
 .monthly-summary {
   background: white;
@@ -208,6 +226,15 @@
     flex-direction: column;
     gap: 16px;
     align-items: stretch;
+  }
+
+  .header-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-buttons button {
+    width: 100%;
   }
 
   .summary-grid {

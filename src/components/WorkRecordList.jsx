@@ -80,9 +80,14 @@ const WorkRecordList = () => {
     <div className="list-container">
       <div className="header">
         <h1>알바 근무 기록</h1>
-        <button onClick={() => navigate('/create')} className="btn-create">
-          + 근무 기록 추가
-        </button>
+        <div className="header-buttons">
+          <button onClick={() => navigate('/date-range')} className="btn-date-range">
+            📅 기간별 조회
+          </button>
+          <button onClick={() => navigate('/create')} className="btn-create">
+            + 근무 기록 추가
+          </button>
+        </div>
       </div>
 
       {/* 월별 통계 */}

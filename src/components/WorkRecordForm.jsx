@@ -43,23 +43,13 @@ const WorkRecordForm = () => {
     const [startHour, startMin] = formData.startTime.split(':').map(Number);
     const [endHour, endMin] = formData.endTime.split(':').map(Number);
     const minutes = (endHour * 60 + endMin) - (startHour * 60 + startMin);
-    return (minutes / 60).toFixed(2); 
+    return (minutes / 60).toFixed(1);
   };
 
   const calculateEstimatedWage = () => {
-    const [startHour, startMin] = formData.startTime.split(':').map(Number);
-    const [endHour, endMin] = formData.endTime.split(':').map(Number);
-    const totalMinutes = (endHour * 60 + endMin) - (startHour * 60 + startMin);
-
-    const wagePerMinute = formData.hourlyWage / 60;
-    let totalWage = totalMinutes * wagePerMinute;
-
-    // 💰 10원 단위 반올림 처리
-    totalWage = Math.round(totalWage / 10) * 10;
-
-    return totalWage.toLocaleString(); 
+    const hours = calculateWorkHours();
+    return Math.floor(hours * formData.hourlyWage).toLocaleString();
   };
-
 
   return (
     <div className="form-container">
